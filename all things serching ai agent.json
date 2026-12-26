@@ -1,0 +1,171 @@
+{
+  "name": "all things serching ai agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "5b12bea6-497d-4f52-8881-44945802bc5d",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -336,
+        -48
+      ],
+      "webhookId": "580537ef-af8f-40ac-b6bd-53aac03e2569"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "3995880c-08e2-48dc-b26f-1913052ed162",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -112,
+        -48
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "id": "37d9d31f-2bf2-4a00-bf20-a7853085f04e",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -224,
+        160
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "JvpJXpGYVJlrnvc1",
+          "name": "Unnamed credential"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "36aa8d21-a8df-46d7-bace-3a12bdbb107d",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -96,
+        160
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "1f7a17d1-3655-46ee-94c1-30a91c304fa6",
+      "name": "Calculator",
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        192,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Search Google for live, up-to-date information. Pass a specific search query, e.g. \"best restaurants in Pune India\".",
+        "q": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('query', 'The Google search query built from the user request') }}",
+        "additionalFields": {
+          "json_restrictor": "organic_results[0:8].{title,link,snippet}"
+        },
+        "requestOptions": {}
+      },
+      "id": "ff026101-4b71-4517-beae-083e7ed6c681",
+      "name": "Google search in SerpApi",
+      "type": "n8n-nodes-serpapi.serpApiTool",
+      "typeVersion": 1,
+      "position": [
+        48,
+        160
+      ],
+      "credentials": {
+        "serpApi": {
+          "id": "Ymo3zZzPsvIKMtTY",
+          "name": "SerpApi account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google search in SerpApi": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "94f03e6c-1da8-4b98-989c-7348ac5701c0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5cfd12424634cee52b8297cf148d3450fd2e18b80f14121c1a6c5ae67d808424"
+  },
+  "nodeGroups": [],
+  "id": "iNWdk00z2yzKQqcj",
+  "tags": []
+}
