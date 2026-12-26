@@ -35,9 +35,11 @@ All Things Searching AI Agent is designed to make information searching easier a
 
 ## Workflow Screenshots
 
-### Main Workflow
-![Main Workflow]( 194357.png)
+## Workflow Screenshots
 
+### Main Workflow
+
+![All Things Searching AI Agent](Screenshot%202026-12-26%20194357.png)
 ## Project Benefits
 
 - Saves time during information searching.
