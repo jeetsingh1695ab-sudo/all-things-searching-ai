@@ -35,7 +35,7 @@ All Things Searching AI Agent is designed to make information searching easier a
 
 ## Workflow Screenshots
 
-Add your actual n8n workflow screenshots here.
+Screenshot 2026-12-26 194357.png
 
 ## Project Benefits
 
